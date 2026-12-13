@@ -10,11 +10,7 @@ export default function Logo({ variant = "dark", compact = false }) {
       aria-label={t("accessibility.logoHome")}
     >
       <span className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" role="presentation" focusable="false">
-          <path d="M9 27.5V17l11-6.5L31 17v10.5" />
-          <path d="M15.5 27.5v-8h9v8" />
-          <path d="M7 30.5h26" />
-        </svg>
+      <img src="/img/LOGO.png" alt="Logo" className="brand-logo" />
       </span>
       <span className="brand-copy">
         <span className="brand-name">Manuela Bermúdez</span>
