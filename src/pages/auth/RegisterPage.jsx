@@ -42,7 +42,8 @@ const contractTypeOptions = CONTRACT_TYPE_VALUES.map((value) => ({
 }));
 
 const initialValues = (role) => ({
-  nombre: "",
+  nombres: "",
+  apellidos: "",
   cedula: "",
   fechaNacimiento: "",
   email: "",
@@ -110,7 +111,8 @@ export default function RegisterPage() {
     setFormError("");
     try {
       const created = await register({
-        nombre: values.nombre,
+        nombres: values.nombres,
+        apellidos: values.apellidos,
         cedula: values.cedula,
         fechaNacimiento: values.fechaNacimiento,
         email: values.email,
@@ -196,16 +198,34 @@ export default function RegisterPage() {
               label={t("auth.register.name")}
               htmlFor="register-name"
               required
-              error={errors.nombre}
+              error={errors.nombres}
             >
               <input
                 id="register-name"
                 className="form-control"
-                autoComplete="name"
-                value={values.nombre}
-                onChange={update("nombre")}
+                autoComplete="given-name"
+                value={values.nombres}
+                onChange={update("nombres")}
                 placeholder={t("auth.register.namePlaceholder")}
-                aria-invalid={Boolean(errors.nombre)}
+                aria-invalid={Boolean(errors.nombres)}
+                required
+              />
+            </Field>
+
+            <Field
+              label={t("auth.register.lastName")}
+              htmlFor="register-last-name"
+              required
+              error={errors.apellidos}
+            >
+              <input
+                id="register-last-name"
+                className="form-control"
+                autoComplete="family-name"
+                value={values.apellidos}
+                onChange={update("apellidos")}
+                placeholder={t("auth.register.lastNamePlaceholder")}
+                aria-invalid={Boolean(errors.apellidos)}
                 required
               />
             </Field>

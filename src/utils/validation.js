@@ -14,8 +14,11 @@ const t = (key) => translate(key);
 
 export const validateRegister = (values) => {
   const errors = {};
-  if (!values.nombre?.trim() || values.nombre.trim().length < 3) {
-    errors.nombre = t("validation.register.name");
+  if (!values.nombres?.trim() || values.nombres.trim().length < 3) {
+    errors.nombres = t("validation.register.name");
+  }
+  if (!values.apellidos?.trim() || values.apellidos.trim().length < 3) {
+    errors.apellidos = t("validation.register.lastName");
   }
   if (!values.cedula?.trim()) {
     errors.cedula = t("validation.register.id");
@@ -132,6 +135,9 @@ export const validateContact = (values) => {
   if (!values.name?.trim() || values.name.trim().length < 2) {
     errors.name = t("validation.contact.name");
   }
+  if (!values.lastname?.trim() || values.lastname.trim().length < 2) {
+    errors.lastname = t("validation.contact.lastname");
+  }
   if (!isValidEmail(values.email)) {
     errors.email = t("validation.contact.email");
   }
@@ -152,8 +158,11 @@ export const validateContact = (values) => {
 
 export const validateTestimonial = (values) => {
   const errors = {};
-  if (!values.nombre?.trim() || values.nombre.trim().length < 2) {
-    errors.nombre = t("validation.testimonial.name");
+  if (!values.nombres?.trim() || values.nombres.trim().length < 2) {
+    errors.nombres = t("validation.testimonial.name");
+  }
+  if (!values.apellidos?.trim() || values.apellidos.trim().length < 2) {
+    errors.apellidos = t("validation.testimonial.lastName");
   }
   if (!values.texto?.trim() || values.texto.trim().length < 20) {
     errors.texto = t("validation.testimonial.text");

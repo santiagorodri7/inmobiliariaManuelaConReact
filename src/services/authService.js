@@ -40,7 +40,10 @@ const assertRegistrationData = (values) => {
   const cedula = onlyDigits(values.cedula);
   const age = calculateAge(values.fechaNacimiento);
 
-  if (!values.nombre?.trim() || values.nombre.trim().length < 3) {
+  if (!values.nombres?.trim() || values.nombres.trim().length < 3) {
+    throw appError("auth/invalid-register-data");
+  }
+  if (!values.apellidos?.trim() || values.apellidos.trim().length < 3) {
     throw appError("auth/invalid-register-data");
   }
   if (!ID_DIGITS_REGEX.test(cedula)) {
@@ -67,7 +70,8 @@ const assertRegistrationData = (values) => {
 };
 
 export const registerUser = async ({
-  nombre,
+  nombres,
+  apellidos,
   cedula,
   fechaNacimiento,
   email,
@@ -95,7 +99,8 @@ export const registerUser = async ({
   }
 
   assertRegistrationData({
-    nombre,
+    nombres,
+    apellidos,
     cedula,
     fechaNacimiento,
     estadoCivil,
@@ -117,11 +122,16 @@ export const registerUser = async ({
 
   const user = credential.user;
   const createdAt = new Date();
+  const cleanNombres = String(nombres || "").trim();
+  const cleanApellidos = String(apellidos || "").trim();
+  const nombre = cleanNombres + " " + cleanApellidos;
 
   try {
-    await updateProfile(user, { displayName: String(nombre || "").trim() });
+    await updateProfile(user, { displayName: nombre });
     const payload = {
-      nombre: String(nombre || "").trim(),
+      nombre,
+      nombres: cleanNombres,
+      apellidos: cleanApellidos,
       cedula: onlyDigits(cedula),
       fechaNacimiento: String(fechaNacimiento || ""),
       email: cleanEmail,
