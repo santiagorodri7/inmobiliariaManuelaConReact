@@ -89,7 +89,7 @@
   },
   "home": {
     "pageTitle": "Real estate advisor",
-    "pageDescription": "Manuela Bermúdez, real estate advisor. Contact via WhatsApp.",
+    "pageDescription": "Manuela Bermúdez Realtor, real estate advisor. Contact via WhatsApp.",
     "hero": {
       "eyebrow": "Manuela Bermúdez · Real estate advisor",
       "titleLine1": "A place that",
@@ -677,8 +677,10 @@
       "roleBuyerText": "Explore properties and save your preferences.",
       "roleSellerTitle": "I want to list a property",
       "roleSellerText": "Publish and manage your properties.",
-      "name": "Full name",
-      "namePlaceholder": "E.g. Laura Restrepo",
+      "name": "First and middle name",
+      "namePlaceholder": "E.g. Laura Manuela",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "E.g. Restrepo Gómez",
       "id": "ID number",
       "idPlaceholder": "Document number",
       "birth": "Date of birth",
