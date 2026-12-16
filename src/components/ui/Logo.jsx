@@ -13,7 +13,7 @@ export default function Logo({ variant = "dark", compact = false }) {
       <img src="/img/LOGO.png" alt="Logo" className="brand-logo" />
       </span>
       <span className="brand-copy">
-        <span className="brand-name">Manuela Bermúdez</span>
+        <span className="brand-name">Manuela Bermúdez Realtor</span>
         <span className="brand-sub">{t("site.role")}</span>
       </span>
     </Link>
